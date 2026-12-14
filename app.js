@@ -1,4 +1,5 @@
 const taskInput = document.getElementById("taskInput");
+const dateInput = document.getElementById("dateInput");
 const addTaskButton = document.getElementById("addTaskButton");
 const taskList = document.getElementById("taskList");
 
@@ -47,10 +48,13 @@ addTaskButton.addEventListener("click", function () {
     taskInput.value = ""; // Clear the input field
 
     //* show date
-    const date = new Date();
+    const selectedDate = dateInput.valueAsDate;
+    const displayDate = selectedDate
+      ? selectedDate.toLocaleDateString(undefined, { timeZone: "UTC" })
+      : new Date().toLocaleDateString();
     const dateLabel = document.createElement("span");
     dateLabel.classList.add("date-label");
-    dateLabel.textContent = `Date: ${date.toLocaleDateString()}`;
+    dateLabel.textContent = `Date: ${displayDate}`;
     taskItem.appendChild(dateLabel);
 
     //* Create and append the checkbox
